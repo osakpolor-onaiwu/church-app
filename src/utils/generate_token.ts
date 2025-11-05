@@ -5,9 +5,9 @@ export const generate_token = async (data: Account) => {
   try {
     const payload = {
       id: data.id,
-      f4b_account_id: data?.f4b_account_id,
-      parent_account_id: data?.parent_account_id,
-      business_name: data?.business_name,
+      church_name: data.church_name,
+      branch_name: data.branch_name,
+      role: data.role,
     };
     const token = sign_token(payload, process.env.JWT_SECRET || "dsdsdfd", {
       expiresIn: Number(process.env.JWT_EXPIRY) || Number(60 * 60),

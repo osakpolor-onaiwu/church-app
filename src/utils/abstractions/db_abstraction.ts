@@ -81,6 +81,11 @@ const abstraction = (entity: any, t?: EntityManager) => {
     return find_data;
   };
 
+
+  const raw_query = async (query_string: string, value: any[]) => {
+    const raw_data = await repo.query(query_string, value);
+    return raw_data;
+  }
   return {
     find_many,
     find_one,
@@ -88,6 +93,7 @@ const abstraction = (entity: any, t?: EntityManager) => {
     soft_delete,
     create,
     save,
+    raw_query
   };
 };
 

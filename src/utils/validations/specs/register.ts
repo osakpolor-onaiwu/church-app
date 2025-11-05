@@ -9,7 +9,7 @@ export const register_schema = joi.object({
     branch_name: joi.string().required(),
     phone_number: joi.number().required(),
     email: joi.string().email().required(),
-    password: joi.string().min(6).required(),
+    password: joi.string().min(8).required(),
     confirm_password: joi.string().valid(joi.ref('password')).required(),
     meta: joi.object().optional(),
 })

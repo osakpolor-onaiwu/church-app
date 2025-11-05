@@ -1,5 +1,5 @@
 import { app } from './app';
-import { createServer } from 'http';
+import { createServer } from 'node:http';
 import { logger } from './utils/abstractions/logger';
 import { app_configuration } from './configs/app_config';
 const server = createServer(app);
