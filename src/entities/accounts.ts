@@ -25,8 +25,8 @@ export class Account {
     @Column("varchar", { nullable: false, unique: false })
     address: string;
 
-    @Column("int", { nullable: false })
-    phone_number: number;
+    @Column("varchar", { nullable: false })
+    phone_number: string;
 
     @Column("varchar", { nullable: false, unique: true })
     email: string;
@@ -37,6 +37,9 @@ export class Account {
     @OneToOne(() => AccessRoles)
     @JoinColumn()
     role: AccessRoles;
+
+    @Column("boolean", {default:false})
+    is_verified: boolean;
 
     @Column("varchar", { nullable: true })
     password: string;
@@ -50,4 +53,18 @@ export class Account {
     @DeleteDateColumn()
     deleted_at: Date
 
+}
+
+export interface AccountInterface{
+    id: number;
+    first_name: string;
+    last_name: string;
+    church_name: string;
+    address: string;
+    branch_name: string;
+    phone_number: number;
+    email: string;
+    password: string;
+    role: number;
+    meta?: object;
 }

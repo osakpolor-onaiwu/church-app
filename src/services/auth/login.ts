@@ -1,21 +1,17 @@
-import { Object_type } from '../../utils/types_and_interfaces/types';
 import { models } from '../../entities/index';
 import query_db from '../../utils/abstractions/db_abstraction';
 import { Bad_request_error, Custom_error } from '../../utils/errors';
 import { compare } from 'bcrypt';
 import { generate_token } from '../../utils/generate_token';
 import { Account } from '../../entities/accounts';
+import { LoginResponse, LoginSpec } from '../../handlers/dtos/specs/login';
+import { logger } from '../../utils/abstractions/logger';   
 
-export interface Login {
-    token: string;
-    user: object;
-}
-
-const login = async (data: Object_type): Promise<Login> => {
+const login = async (data: LoginSpec): Promise<LoginResponse> => {
     try {
-        const { f4b_account_id, ip_address, user_agent, password } = data;
+        const { email, type, password } = data;
         const user = await query_db(models.Account).find_one({
-            f4b_account_id
+            email
         });
 
         if (!user) throw new Bad_request_error('user not found');
@@ -31,6 +27,7 @@ const login = async (data: Object_type): Promise<Login> => {
             user
         }
     } catch (error: any) {
+        logger.error([error.message, error.stack, new Date()], `services/auth/login -${data.email}`);
         throw new Custom_error(error.message, 400);
     }
 }

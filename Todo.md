@@ -1,0 +1,3 @@
+- set restriction or check to ensure church is verified, so people can't abuse it 
+- work on error message for when confirm password does does not match password
+- create response interface for each service file

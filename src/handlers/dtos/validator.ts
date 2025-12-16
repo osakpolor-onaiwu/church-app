@@ -1,5 +1,5 @@
 import { ObjectSchema } from 'joi';
-import { Custom_error } from '../errors';
+import { Custom_error } from '../../utils/errors';
 
 
 export const validate_sync = (
@@ -10,6 +10,7 @@ export const validate_sync = (
         {
             allowUnknown: true,
             stripUnknown: true,
+            abortEarly: false,
             errors: {
                 wrap: {
                     label: ""

@@ -14,7 +14,7 @@ export const db_config = new DataSource({
    username: process.env.DB_USER,
    password: process.env.DB_PASS,
    database: process.env.DB_NAME,
-   synchronize: true, //change to false on production
+   synchronize: process.env.CTX === 'dev', //changes to false on production
    logging: false,
    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
    entities: [`src/**/entities/*.{ts,js}`],

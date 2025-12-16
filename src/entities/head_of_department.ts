@@ -1,8 +1,9 @@
 import {
     Column, Entity, PrimaryGeneratedColumn,
-    CreateDateColumn, UpdateDateColumn, DeleteDateColumn
+    CreateDateColumn, UpdateDateColumn, DeleteDateColumn, Index, OneToOne, JoinColumn
 } from "typeorm";
 import { MaritalStatus } from "../types/accounts/marital_status";
+import { Account } from "./accounts";
 
 @Entity('head_of_department')
 export class HeadOfDepartment {
@@ -17,6 +18,11 @@ export class HeadOfDepartment {
 
     @Column("date", { nullable: false })
     date_of_joining: Date;
+   
+    @Index()
+    @OneToOne(() => Account)
+    @JoinColumn()
+    church: Account;
 
     //hobby
     @Column("varchar", { nullable: true })
@@ -39,7 +45,7 @@ export class HeadOfDepartment {
     marital_status: MaritalStatus;
 
     //email
-    @Column("varchar", { nullable: false })
+    @Column("varchar", { nullable: false, unique:true })
     email: string;
 
     @Column("int", { nullable: true })

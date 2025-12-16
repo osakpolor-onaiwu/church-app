@@ -45,6 +45,9 @@ app.use(
     resave: false,
     saveUninitialized: false,
     store: session_store,
+    cookie:{
+      maxAge: Number(process.env.COOKIE_EXPIRY) || 60*60*1000
+    }
   })
 );
 app.use(express.urlencoded({ extended: false }));

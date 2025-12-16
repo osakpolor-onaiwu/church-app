@@ -6,7 +6,7 @@ import { Account } from "../../entities/accounts";
 import {db_config as data_source} from "../../configs/db_config";
 
 import { logger } from "../../utils/abstractions/logger";
-import { RegisterSpec } from "../../utils/validations/specs/register";
+import { RegisterSpec } from "../../handlers/dtos/specs/register";
 
 const register = async (data: RegisterSpec, opts={}): Promise<object> => {
   try {
@@ -15,7 +15,7 @@ const register = async (data: RegisterSpec, opts={}): Promise<object> => {
       const {
         first_name, last_name, church_name,
         address, branch_name, phone_number,
-        email, password, confirm_password, meta } = data;
+        email, password, meta } = data;
 
       const email_and_account_check: Account[] = await query_db(models.Account,t).raw_query(
         "SELECT church_name, branch_name, email FROM account WHERE (church_name = $1 and branch_name = $2) or email = $3",
@@ -36,11 +36,29 @@ const register = async (data: RegisterSpec, opts={}): Promise<object> => {
 
 
       const hashed_password = await hash(password, Number(process.env.SALTROUND) || 10);
+  
+      const payload = {
+        first_name,
+        last_name,
+        church_name,
+        address,
+        branch_name,
+        phone_number,
+        email,
+        password: hashed_password,
+        meta,
+        role:1,
+        is_verified: 0
+      }
+
+      response_data = await query_db(models.Account,t).save(payload);
+
+      //send email for verification here
     });
 
-    return { ...response_data };
+    return response_data;
   } catch (error: any) {
-    logger.error([error.message, error.stack], "Register_ERROR");
+    logger.error([error.message, error.stack], `services/auth/register -${data.email}-${data.church_name}`);
     throw new Custom_error(error?.message, 400);
   }
 };

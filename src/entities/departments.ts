@@ -26,7 +26,7 @@ export class Departments {
 
     @Index()
     @ManyToOne(() => Account, (account) => account.id)
-    church_id: Account;
+    church: Account;
 
     @CreateDateColumn()
     created_at: Date

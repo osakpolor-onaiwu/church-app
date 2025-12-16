@@ -1,6 +1,6 @@
 import { NextFunction, Response, Request } from 'express';
 import { ObjectSchema } from 'joi';
-import { validate_sync } from '../../utils/validations/validator';
+import { validate_sync } from '../dtos/validator';
 import { error_response } from '../../utils/responses/response_handler';
 
 

@@ -50,7 +50,7 @@ export class Members {
     @Index()
     @OneToOne(() => Departments)
     @JoinColumn()
-    department_id: Departments;
+    department: Departments;
 
     @CreateDateColumn()
     created_at: Date
