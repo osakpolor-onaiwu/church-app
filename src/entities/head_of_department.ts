@@ -1,6 +1,7 @@
 import {
     Column, Entity, PrimaryGeneratedColumn,
-    CreateDateColumn, UpdateDateColumn, DeleteDateColumn, Index, OneToOne, JoinColumn
+    CreateDateColumn, UpdateDateColumn, DeleteDateColumn, Index, OneToOne, JoinColumn,
+    ManyToOne
 } from "typeorm";
 import { MaritalStatus } from "../types/accounts/marital_status";
 import { Account } from "./accounts";
@@ -20,7 +21,7 @@ export class HeadOfDepartment {
     date_of_joining: Date;
    
     @Index()
-    @OneToOne(() => Account)
+    @ManyToOne(() => Account, (account) => account.id)
     @JoinColumn()
     church: Account;
 

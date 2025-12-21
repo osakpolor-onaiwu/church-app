@@ -11,7 +11,6 @@ const edit_department = async <T>(data: UpdateDepartmentSpec): Promise<object> =
         const existing_department = await query_db(models.Departments).find_one({id});
 
         if(!existing_department) throw new Bad_request_error("Department does not exist");
-
         const updated_department = await query_db(models.Departments).update({id},{
             id,
             description,

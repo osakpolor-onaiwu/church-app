@@ -1,7 +1,7 @@
 import * as joi from 'joi';
 
 export const fetch_departments_schema = joi.object({
-    name: joi.string().lowercase().required(),   
+    name: joi.string().lowercase(),   
     church_id: joi.number().required(),
     from: joi.date().iso().optional(),
     to: joi.date().iso().optional(),

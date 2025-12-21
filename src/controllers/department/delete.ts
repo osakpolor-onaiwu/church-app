@@ -4,11 +4,11 @@ import { error_response, success_response } from '../../utils/responses/response
 import { DeleteDepartmentResponse, DeleteDepartmentSpec } from '../../handlers/dtos/specs/delete_department';
 
 const delete_department_controller = async (req: Request, res: Response) => {
-    const payload = req.params as unknown as DeleteDepartmentSpec;
+    const payload = {...req.params, ...req.query} as unknown as DeleteDepartmentSpec;
 
     delete_department<DeleteDepartmentResponse>(payload)
         .then((response_data: DeleteDepartmentResponse) => {
-            return success_response('Department created successfully', response_data, res);
+            return success_response('Department deleted successfully', response_data, res);
         })
         .catch((err: any) => {
             return error_response(err?.message, res, err?.code || 400);

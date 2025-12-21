@@ -6,8 +6,8 @@ import { FetchDepartmentSpec } from '../../handlers/dtos/specs/fetch_department'
 import { DepartmentResponse } from '../../handlers/dtos/specs/create_department';
 
 const fetch_department_controller = async (req: Request, res: Response) => {
-    const payload = req.query as unknown as FetchDepartmentSpec;
-
+    const payload ={ ...req.query, ...req.params} as unknown as FetchDepartmentSpec;
+    
     fetch<FetchDataResponse>(payload)
         .then((response_data: DepartmentResponse) => {
             return success_response('Department fetched successfully', response_data, res);

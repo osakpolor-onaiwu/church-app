@@ -14,6 +14,7 @@ const create = async <T>(data: DepartmentSpec): Promise<DepartmentResponse> => {
             const { head_of_department, church_id, description, name } = data;
             const { first_name, last_name, date_of_birth, date_of_joining, hobby, address, age, email, phone_number, marital_status } = head_of_department;
 
+            console.log(church_id)
             //create hod
             const existing_hod = await query_db(models.HeadOfDepartment).find_one({
                 email: head_of_department.email,

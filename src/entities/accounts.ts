@@ -1,8 +1,9 @@
 import { Column, Entity, PrimaryGeneratedColumn, 
     CreateDateColumn, UpdateDateColumn, DeleteDateColumn, 
-    Index, OneToOne,JoinColumn, 
+    Index, OneToOne,JoinColumn, OneToMany
     } from "typeorm";
 import { AccessRoles } from "./acccess_roles";
+import { Departments } from "./departments";
 
 @Entity('account')
 @Index(["church_name", "branch_name"], { unique: true })
@@ -21,6 +22,9 @@ export class Account {
 
     @Column("varchar", { nullable: false, unique: false })
     branch_name: string;
+
+    @OneToMany(() => Departments, (department) => department.church)
+    departments: Departments[]
 
     @Column("varchar", { nullable: false, unique: false })
     address: string;

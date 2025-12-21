@@ -12,6 +12,7 @@ const fetch_department = async <T>(data: FetchDepartmentSpec): Promise<Departmen
         const query_params: any = { church: church_id };
         if (name) query_params.name = name;
         if (id) query_params.id = id;
+       
         const existing_department = await query_db(models.Departments).find_one(query_params);
 
         if (!existing_department) throw new Bad_request_error("Department does not exist");

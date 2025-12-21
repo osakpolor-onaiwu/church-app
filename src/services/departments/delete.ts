@@ -8,11 +8,10 @@ const delete_department = async <T>(data: DeleteDepartmentSpec): Promise<DeleteD
     try {
         const { church_id, id } = data;
         const existing_department = await query_db(models.Departments).find_one({ id });
-
         if (!existing_department) throw new Bad_request_error("Department does not exist");
 
-        const delete_department = await query_db(models.Departments).soft_delete({ id, church: church_id });
-        console.log(delete_department);
+        await query_db(models.Departments).soft_delete({ id, church: church_id });
+      
         return {
             id: data.id
         };

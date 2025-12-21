@@ -23,12 +23,12 @@ const abstraction = (entity: any, t?: EntityManager) => {
 
   //count
   const soft_delete = async (data: object) => {
-    const deleted = await repo.softRemove(data);
+    const deleted = await repo.softDelete(data);
     return deleted;
   };
 
   //update_many
-  const update = async (data: object, filter: object) => {
+  const update = async (filter: object, data: object) => {
     const updated_data = await repo.update(filter, data);
     return updated_data;
   };
