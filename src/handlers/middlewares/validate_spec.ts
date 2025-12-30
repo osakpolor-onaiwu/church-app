@@ -8,7 +8,7 @@ export const validate = (schema: ObjectSchema) => {
     return (req: Request, res: Response, next: NextFunction): ReturnType<typeof next> | ReturnType<typeof res.send> => {
         try {
             const validated = validate_sync(schema, { ...req.body, ...req.query, ...req.params });
-            req.body = validated;
+            req.body = req.query = req.params = validated;
             return next();
         } catch (error: any) {
             return error_response(error?.message, res, error?.code || 400);

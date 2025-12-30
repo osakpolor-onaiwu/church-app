@@ -1,7 +1,8 @@
-import { Column, Entity, PrimaryGeneratedColumn, 
-    CreateDateColumn, UpdateDateColumn, DeleteDateColumn, 
-    Index, OneToOne,JoinColumn, OneToMany
-    } from "typeorm";
+import {
+    Column, Entity, PrimaryGeneratedColumn,
+    CreateDateColumn, UpdateDateColumn, DeleteDateColumn,
+    Index, OneToOne, JoinColumn, OneToMany
+} from "typeorm";
 import { AccessRoles } from "./acccess_roles";
 import { Departments } from "./departments";
 
@@ -34,7 +35,7 @@ export class Account {
 
     @Column("varchar", { nullable: false, unique: true })
     email: string;
-    
+
     @Column("json", { nullable: true })
     meta: string;
 
@@ -42,24 +43,24 @@ export class Account {
     @JoinColumn()
     role: AccessRoles;
 
-    @Column("boolean", {default:false})
+    @Column("boolean", { default: false })
     is_verified: boolean;
 
-    @Column("varchar", { nullable: true })
+    @Column("varchar", { nullable: true, select:false })
     password: string;
 
     @CreateDateColumn()
     created_at: Date
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({select:false})
     updated_at: Date
 
-    @DeleteDateColumn()
+    @DeleteDateColumn({select:false})
     deleted_at: Date
 
 }
 
-export interface AccountInterface{
+export interface AccountInterface {
     id: number;
     first_name: string;
     last_name: string;

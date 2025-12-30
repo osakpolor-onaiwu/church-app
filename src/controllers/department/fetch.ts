@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import fetch from '../../services/departments/fetch';
 import { error_response, success_response } from '../../utils/responses/response_handler';
 import { FetchDataResponse } from '../../utils/responses/fetch_data_responses';
-import { FetchDepartmentsSpec } from '../../handlers/dtos/specs/fetch_departements';
+import { FetchDepartmentsSpec } from '../../handlers/dtos/specs/fetch_all_departements';
 
 const fetch_departments_controller = async (req: Request, res: Response) => {
     const payload = req.query as unknown as FetchDepartmentsSpec;

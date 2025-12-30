@@ -1,5 +1,4 @@
 import { NextFunction, Request, Response } from "express";
-import { Custom_request } from "../../utils/types_and_interfaces/interface";
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { error_response } from "../../utils/responses/response_handler";
 import { ObjectLiteral } from "typeorm";

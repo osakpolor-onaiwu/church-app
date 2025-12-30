@@ -12,4 +12,5 @@ export interface FetchDepartmentSpec {
     name?: string;  
     church_id: number;
     id?: number;
+    include_hod?: boolean;
 }

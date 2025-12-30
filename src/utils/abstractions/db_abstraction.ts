@@ -1,12 +1,7 @@
 import { EntityManager } from "typeorm";
 import { db_config } from "../../configs/db_config";
+import { Options } from "../types_and_interfaces/interface";
 
-interface Options {
-  skip?: number;
-  take?: number;
-  order?: object;
-  relation?: object;
-}
 const abstraction = (entity: any, t?: EntityManager) => {
   let repo = db_config.getRepository(entity);
   if(t) repo = t.getRepository(entity);
@@ -61,7 +56,8 @@ const abstraction = (entity: any, t?: EntityManager) => {
       skip?: number;
       take?: number;
       order?: object;
-      relations?: object;
+      relations?: Array<string>;
+      relation?: object
     }
 
     const query: Query = {
@@ -74,8 +70,9 @@ const abstraction = (entity: any, t?: EntityManager) => {
     if (option?.skip) query.skip = option?.skip;
     if (option?.take) query.take = option?.take;
     if (option?.order) query.order = option?.order;
-    if (option?.relation) query.relations = option?.relation;
-
+    if (option?.relations) query.relations = option?.relations;
+    if (option?.relation) query.relation = option?.relation;
+    
     const find_data = await repo.find(query);
 
     return find_data;
